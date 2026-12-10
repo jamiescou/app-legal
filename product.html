@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product facts — LumaSnap</title>
+<meta name="description" content="What LumaSnap does, platform support and current limitations.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jamiescou.github.io/app-legal/product.html">
+<link rel="alternate" type="text/markdown" href="./lumasnap.md" title="Markdown version">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="AI-readable reference index">
+<link rel="stylesheet" href="./site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Product facts — LumaSnap">
+<meta property="og:description" content="What LumaSnap does, platform support and current limitations.">
+<meta property="og:url" content="https://jamiescou.github.io/app-legal/product.html">
+
+</head>
+<body>
+<header><a class="brand" href="./">LumaSnap</a><nav aria-label="Main navigation"><a href="./product.html">Product</a><a href="./photo-cleanup.html">Photos</a><a href="./video-compression.html">Video</a><a href="./faq.html">FAQ</a></nav></header>
+<main><h1>LumaSnap: product facts</h1>
+<p>LumaSnap helps iPhone users review similar recent photos and create smaller HEVC video copies on their device. Users review suggestions and decide what to keep or delete.</p>
+<h2>What LumaSnap does</h2>
+<ul><li>Groups some visually similar recent photos using thumbnail analysis.</li><li>Suggests a likely sharpest photo in each group for the user to review.</li><li>Provides a swipe review workflow with a deletion queue.</li><li>Creates compressed HEVC video copies on iOS using Apple&#x27;s AVFoundation pipeline.</li><li>Lets users keep both video copies or request deletion of the original through the system photo library.</li></ul>
+<h2>Current scope and limits</h2>
+<p>The current scan checks up to 120 recent images and 40 recent videos. It is not a complete library audit or a measurement of device free storage. Limited photo access restricts the scan to authorized items. Some photo sizes and projected savings are estimates.</p>
+<p>The app uses a perceptual difference hash, capture times and a thumbnail sharpness heuristic. Similarity suggestions can miss duplicates or group unrelated images. A sharpness score does not understand the personal value of a photo.</p>
+<p>The native video encoder is implemented for iOS. An Android project exists, but an equivalent native Android video encoder is not currently implemented.</p>
+<h2>Compression and metadata</h2>
+<p>HEVC re-encoding is lossy. Output size, detail, color, HDR behavior and audio may vary with the source and settings. No fixed saving percentage or exact output size is guaranteed. A target-size setting is a goal; verify the final file before relying on a sharing limit.</p>
+<p>When enabled, the metadata option copies the source asset&#x27;s creation date and GPS location to the new Photos asset. This is not a promise to preserve every metadata field. Inspect the saved video before deleting the original.</p>
+<h2>Privacy boundary</h2>
+<p>Photo analysis and video conversion run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Apple may download an iCloud-only source to the device when it is requested. Purchases and entitlement validation may use Apple and, when configured, RevenueCat. Local media processing does not mean that every app operation is network-free.</p>
+<h2>Pricing and availability</h2>
+<p>Use a verified App Store listing and the live purchase screen for current availability, prices and trial eligibility. This reference does not establish a public release date, App Store URL, star rating, download count or fixed subscription price.</p>
+<h2>Related resources</h2>
+<ul><li><a href="./photo-cleanup.md">Photo cleanup guide</a></li><li><a href="./video-compression.md">Video compression guide</a></li><li><a href="./faq.md">FAQ</a></li><li><a href="./privacy.md">Privacy summary</a></li><li><a href="./privacy.html">Privacy Policy</a></li><li><a href="./terms.html">Terms of Use</a></li></ul><p class="meta">Last verified against repository behavior: 2026-12-08.</p><nav class="formats" aria-label="Document formats"><a href="./lumasnap.md">Read as Markdown</a><a href="./llms.txt">Reference index</a></nav></main>
+<footer><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="mailto:jamiescou@gmail.com">Support</a><a href="./llms.txt">llms.txt</a><a href="./lumasnap.md">Product (MD)</a><a href="./llms-full.txt">Full reference</a></footer>
+</body>
+</html>

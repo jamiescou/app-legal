@@ -1,0 +1,222 @@
+# LumaSnap: product reference
+
+Last verified against repository behavior: 2026-12-08.
+
+Legal sources of record: https://jamiescou.github.io/app-legal/privacy.html and https://jamiescou.github.io/app-legal/terms.html.
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap.md
+
+# LumaSnap: product facts
+
+LumaSnap helps iPhone users review similar recent photos and create smaller HEVC video copies on their device. Users review suggestions and decide what to keep or delete.
+
+## What LumaSnap does
+
+- Groups some visually similar recent photos using thumbnail analysis.
+- Suggests a likely sharpest photo in each group for the user to review.
+- Provides a swipe review workflow with a deletion queue.
+- Creates compressed HEVC video copies on iOS using Apple's AVFoundation pipeline.
+- Lets users keep both video copies or request deletion of the original through the system photo library.
+
+## Current scope and limits
+
+The current scan checks up to 120 recent images and 40 recent videos. It is not a complete library audit or a measurement of device free storage. Limited photo access restricts the scan to authorized items. Some photo sizes and projected savings are estimates.
+
+The app uses a perceptual difference hash, capture times and a thumbnail sharpness heuristic. Similarity suggestions can miss duplicates or group unrelated images. A sharpness score does not understand the personal value of a photo.
+
+The native video encoder is implemented for iOS. An Android project exists, but an equivalent native Android video encoder is not currently implemented.
+
+## Compression and metadata
+
+HEVC re-encoding is lossy. Output size, detail, color, HDR behavior and audio may vary with the source and settings. No fixed saving percentage or exact output size is guaranteed. A target-size setting is a goal; verify the final file before relying on a sharing limit.
+
+When enabled, the metadata option copies the source asset's creation date and GPS location to the new Photos asset. This is not a promise to preserve every metadata field. Inspect the saved video before deleting the original.
+
+## Privacy boundary
+
+Photo analysis and video conversion run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Apple may download an iCloud-only source to the device when it is requested. Purchases and entitlement validation may use Apple and, when configured, RevenueCat. Local media processing does not mean that every app operation is network-free.
+
+## Pricing and availability
+
+Use a verified App Store listing and the live purchase screen for current availability, prices and trial eligibility. This reference does not establish a public release date, App Store URL, star rating, download count or fixed subscription price.
+
+## Related resources
+
+- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
+- [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+- [Privacy summary](https://jamiescou.github.io/app-legal/privacy.md)
+- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
+- [Terms of Use](https://jamiescou.github.io/app-legal/terms.html)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/photo-cleanup.md
+
+# How to review similar photos with LumaSnap
+
+LumaSnap compares recent photo thumbnails locally and suggests some visually similar groups for you to inspect. The current scan checks up to 120 recent images; it does not scan every photo in a large library.
+
+## Review workflow
+
+1. Grant photo-library access. Limited access shows only the items you authorize.
+2. Open the Photos tab and inspect the proposed groups.
+3. Tap a thumbnail to inspect it and choose which photo to keep.
+4. Review the selected items before starting cleanup.
+5. Confirm the system photo-library deletion prompt if you want to proceed.
+
+## How grouping works
+
+The current implementation calculates a 64-bit difference hash and a thumbnail sharpness heuristic. It groups candidates within a 15-minute capture-time window with a hash Hamming distance of 11 or less. These are implementation details, not a claim of perfect detection.
+
+Similar images can be different memories. The suggested best image is based on thumbnail sharpness, not semantic understanding, facial expressions or personal value. Review every suggested deletion yourself.
+
+## Estimates and recovery
+
+Photo sizes may be estimated from image dimensions. They are not an exact measurement of bytes that will immediately become free on the device. Apple's Photos library controls Recently Deleted retention, recovery and iCloud synchronization. Review [Apple's photo-deletion guidance](https://support.apple.com/en-us/104967) and keep backups of important media.
+
+## Related resources
+
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+- [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
+- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/video-compression.md
+
+# How video compression works in LumaSnap
+
+On iOS, LumaSnap uses Apple's AVFoundation pipeline to create an HEVC-compressed copy of a selected video and save it to Photos. The original stays in the library until you choose deletion and confirm the system prompt.
+
+## Basic workflow
+
+1. Grant access to the video in your Photos library.
+2. Choose a video from the recent large-video list. The current scan checks up to 40 recent videos.
+3. Choose a space-saving preset or a target-size goal.
+4. Start compression and wait for the saved result.
+5. Inspect the new copy in Photos, including picture, audio, orientation, date and location.
+6. Keep both copies or request deletion of the original.
+
+Batch selection processes selected videos sequentially using the balanced preset and metadata preservation. The batch result reports successful and failed jobs separately. Failed jobs should not be treated as saved copies.
+
+## Is compression lossless?
+
+No. HEVC re-encoding is lossy. Quality, color, HDR behavior, audio and file size depend on the source and encoder settings. A smaller file does not imply that the content is unchanged. Back up important originals and inspect output before removing them.
+
+## Does a target size mean an exact size?
+
+No. A target is a goal, not a guarantee of a file at or below that size. Duration, audio bitrate, container overhead and codec constraints can change the output. Check the final file against your messaging or email service's actual limit.
+
+## What metadata is preserved?
+
+When enabled, the metadata option copies the source asset's creation date and GPS location to the new Photos asset. It does not promise to preserve every metadata field. Check the result in Photos.
+
+## Platform and connectivity
+
+The native HEVC encoder is implemented for iOS. Android video compression is not currently implemented. Media conversion runs locally, but requesting an iCloud-only source can involve a download to the device. Do not interpret local conversion as a guarantee that all media is available offline.
+
+## Related resources
+
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
+- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq.md
+
+# LumaSnap FAQ
+
+## What is LumaSnap?
+
+LumaSnap is an iPhone photo-library review and video compression utility. It helps you inspect similar recent photos and create smaller video copies locally. You decide what to keep or delete.
+
+## Does LumaSnap upload my photos or videos?
+
+Photo analysis and video conversion run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Apple may download iCloud-only sources to the device, and purchases may involve Apple and, when configured, RevenueCat. See the [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html).
+
+## Does LumaSnap scan my entire library?
+
+No. The current scan checks up to 120 recent images and 40 recent videos. Limited photo access restricts the scan to authorized items. A clean scan is not proof that the rest of the library has no duplicates or large videos.
+
+## How does LumaSnap select similar photos?
+
+The app compares thumbnail-level perceptual hashes and capture times. Similarity and sharpness are heuristics. They can produce false positives or miss duplicates; review every suggested deletion yourself.
+
+## Does the best-photo suggestion understand my memories?
+
+No. It uses a thumbnail sharpness score. It cannot determine which image has the most personal value, the best expression or the moment you want to keep.
+
+## Is HEVC compression lossless?
+
+No. Re-encoding to HEVC is lossy. Picture, audio, color, HDR behavior and file size can change. Inspect the saved copy before removing the original.
+
+## Will a target-size video be exactly 10 MB or 25 MB?
+
+Not necessarily. A target size is a goal. Source characteristics, duration, audio, container overhead and codec constraints can affect output. Verify the final file before relying on a sharing limit.
+
+## Does the app preserve the video's original date and GPS?
+
+When enabled, the current metadata option copies the original asset's creation date and location to the new Photos asset. It does not guarantee preservation of every metadata field. Verify the result in Photos.
+
+## When does storage actually become free?
+
+Creating a compressed copy does not itself remove the original. Photos may retain deleted originals in Recently Deleted, and system storage reporting can update later. Projected savings are not a guarantee of immediately available device space.
+
+## Can I recover deleted media?
+
+Deletion uses the system photo-library API and requires confirmation. Apple's Photos app manages Recently Deleted retention and recovery. Keep backups and see [Apple's recovery guidance](https://support.apple.com/en-us/104967).
+
+## Can LumaSnap compress videos on Android?
+
+The native video encoder is currently implemented for iOS. An equivalent Android encoder is not implemented, so Android video compression should not be assumed available.
+
+## How can I restore or cancel a subscription?
+
+Use Restore Purchases on the app's paywall with the Apple account that made the purchase. Manage or cancel subscriptions in iPhone Settings → Apple Account → Subscriptions. Available plans and trials depend on the live App Store offering.
+
+## Where can I get help?
+
+Email [jamiescou@gmail.com](mailto:jamiescou@gmail.com). Include the app version, iOS version and a description of the issue. Do not send private photos or videos unless you deliberately choose to share them with support.
+
+## Where are the product facts and policies?
+
+Read the [product facts](https://jamiescou.github.io/app-legal/lumasnap.md), [photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md), [video compression guide](https://jamiescou.github.io/app-legal/video-compression.md), [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) and [Terms of Use](https://jamiescou.github.io/app-legal/terms.html).
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/privacy.md
+
+# LumaSnap privacy summary
+
+The [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) is the legal source of record. This page is a plain-language summary.
+
+## Photo and video processing
+
+Scanning, thumbnail analysis and video conversion run locally. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Accessing an iCloud-only asset may cause Apple to download the source to the device under your Photos and iCloud settings.
+
+## Purchases
+
+Apple handles App Store billing. When RevenueCat is configured, purchase and entitlement data may be processed to validate access. LumaSnap does not receive your payment-card details. Local media processing does not mean that purchase validation works without a network connection.
+
+## Accounts and support
+
+LumaSnap does not require app-account registration. If you email support, your email address and message are shared with the support mailbox and email provider to handle your request.
+
+## Deletion
+
+The app requests deletion through the system photo-library API after user confirmation. Apple controls Photos retention, recovery and iCloud synchronization behavior. Review selections and keep backups.
+
+## Contact
+
+Privacy questions: [jamiescou@gmail.com](mailto:jamiescou@gmail.com).

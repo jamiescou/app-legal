@@ -1,0 +1,22 @@
+# LumaSnap
+
+> LumaSnap is an iPhone photo-library review and video compression utility. Media processing runs on device; HEVC re-encoding is lossy, and scan coverage and savings have limits.
+
+First-party reference pages describe current implementation behavior. They do not establish store availability, prices, performance benchmarks or guaranteed savings.
+
+## Product and guides
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md): What LumaSnap does, platform support and current limitations.
+- [Photo cleanup](https://jamiescou.github.io/app-legal/photo-cleanup.md): How to review similar photos, scan coverage and deletion safety.
+- [Video compression](https://jamiescou.github.io/app-legal/video-compression.md): Local HEVC conversion, output size goals and metadata options.
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md): Answers about privacy, scan limits, compression and recovery.
+- [Privacy summary](https://jamiescou.github.io/app-legal/privacy.md): Local media processing, purchases, iCloud sources and support.
+
+## Policies and support
+- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html): Legal source of record
+- [Terms of Use](https://jamiescou.github.io/app-legal/terms.html): Legal source of record
+- [Support and product home](https://jamiescou.github.io/app-legal/)
+
+## Expanded reference
+- [Full product reference](https://jamiescou.github.io/app-legal/llms-full.txt)
+
+Last verified against repository behavior: 2026-12-08.

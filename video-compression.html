@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video compression — LumaSnap</title>
+<meta name="description" content="Local HEVC conversion, output size goals and metadata options.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jamiescou.github.io/app-legal/video-compression.html">
+<link rel="alternate" type="text/markdown" href="./video-compression.md" title="Markdown version">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="AI-readable reference index">
+<link rel="stylesheet" href="./site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Video compression — LumaSnap">
+<meta property="og:description" content="Local HEVC conversion, output size goals and metadata options.">
+<meta property="og:url" content="https://jamiescou.github.io/app-legal/video-compression.html">
+
+</head>
+<body>
+<header><a class="brand" href="./">LumaSnap</a><nav aria-label="Main navigation"><a href="./product.html">Product</a><a href="./photo-cleanup.html">Photos</a><a href="./video-compression.html">Video</a><a href="./faq.html">FAQ</a></nav></header>
+<main><h1>How video compression works in LumaSnap</h1>
+<p>On iOS, LumaSnap uses Apple&#x27;s AVFoundation pipeline to create an HEVC-compressed copy of a selected video and save it to Photos. The original stays in the library until you choose deletion and confirm the system prompt.</p>
+<h2>Basic workflow</h2>
+<ol><li>Grant access to the video in your Photos library.</li><li>Choose a video from the recent large-video list. The current scan checks up to 40 recent videos.</li><li>Choose a space-saving preset or a target-size goal.</li><li>Start compression and wait for the saved result.</li><li>Inspect the new copy in Photos, including picture, audio, orientation, date and location.</li><li>Keep both copies or request deletion of the original.</li></ol>
+<p>Batch selection processes selected videos sequentially using the balanced preset and metadata preservation. The batch result reports successful and failed jobs separately. Failed jobs should not be treated as saved copies.</p>
+<h2>Is compression lossless?</h2>
+<p>No. HEVC re-encoding is lossy. Quality, color, HDR behavior, audio and file size depend on the source and encoder settings. A smaller file does not imply that the content is unchanged. Back up important originals and inspect output before removing them.</p>
+<h2>Does a target size mean an exact size?</h2>
+<p>No. A target is a goal, not a guarantee of a file at or below that size. Duration, audio bitrate, container overhead and codec constraints can change the output. Check the final file against your messaging or email service&#x27;s actual limit.</p>
+<h2>What metadata is preserved?</h2>
+<p>When enabled, the metadata option copies the source asset&#x27;s creation date and GPS location to the new Photos asset. It does not promise to preserve every metadata field. Check the result in Photos.</p>
+<h2>Platform and connectivity</h2>
+<p>The native HEVC encoder is implemented for iOS. Android video compression is not currently implemented. Media conversion runs locally, but requesting an iCloud-only source can involve a download to the device. Do not interpret local conversion as a guarantee that all media is available offline.</p>
+<h2>Related resources</h2>
+<ul><li><a href="./lumasnap.md">Product facts</a></li><li><a href="./faq.md">FAQ</a></li><li><a href="./photo-cleanup.md">Photo cleanup guide</a></li><li><a href="./privacy.html">Privacy Policy</a></li></ul><p class="meta">Last verified against repository behavior: 2026-12-08.</p><nav class="formats" aria-label="Document formats"><a href="./video-compression.md">Read as Markdown</a><a href="./llms.txt">Reference index</a></nav></main>
+<footer><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="mailto:jamiescou@gmail.com">Support</a><a href="./llms.txt">llms.txt</a><a href="./lumasnap.md">Product (MD)</a><a href="./llms-full.txt">Full reference</a></footer>
+</body>
+</html>

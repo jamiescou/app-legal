@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo cleanup — LumaSnap</title>
+<meta name="description" content="How to review similar photos, scan coverage and deletion safety.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://jamiescou.github.io/app-legal/photo-cleanup.html">
+<link rel="alternate" type="text/markdown" href="./photo-cleanup.md" title="Markdown version">
+<link rel="alternate" type="text/plain" href="./llms.txt" title="AI-readable reference index">
+<link rel="stylesheet" href="./site.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photo cleanup — LumaSnap">
+<meta property="og:description" content="How to review similar photos, scan coverage and deletion safety.">
+<meta property="og:url" content="https://jamiescou.github.io/app-legal/photo-cleanup.html">
+
+</head>
+<body>
+<header><a class="brand" href="./">LumaSnap</a><nav aria-label="Main navigation"><a href="./product.html">Product</a><a href="./photo-cleanup.html">Photos</a><a href="./video-compression.html">Video</a><a href="./faq.html">FAQ</a></nav></header>
+<main><h1>How to review similar photos with LumaSnap</h1>
+<p>LumaSnap compares recent photo thumbnails locally and suggests some visually similar groups for you to inspect. The current scan checks up to 120 recent images; it does not scan every photo in a large library.</p>
+<h2>Review workflow</h2>
+<ol><li>Grant photo-library access. Limited access shows only the items you authorize.</li><li>Open the Photos tab and inspect the proposed groups.</li><li>Tap a thumbnail to inspect it and choose which photo to keep.</li><li>Review the selected items before starting cleanup.</li><li>Confirm the system photo-library deletion prompt if you want to proceed.</li></ol>
+<h2>How grouping works</h2>
+<p>The current implementation calculates a 64-bit difference hash and a thumbnail sharpness heuristic. It groups candidates within a 15-minute capture-time window with a hash Hamming distance of 11 or less. These are implementation details, not a claim of perfect detection.</p>
+<p>Similar images can be different memories. The suggested best image is based on thumbnail sharpness, not semantic understanding, facial expressions or personal value. Review every suggested deletion yourself.</p>
+<h2>Estimates and recovery</h2>
+<p>Photo sizes may be estimated from image dimensions. They are not an exact measurement of bytes that will immediately become free on the device. Apple&#x27;s Photos library controls Recently Deleted retention, recovery and iCloud synchronization. Review <a href="https://support.apple.com/en-us/104967">Apple&#x27;s photo-deletion guidance</a> and keep backups of important media.</p>
+<h2>Related resources</h2>
+<ul><li><a href="./lumasnap.md">Product facts</a></li><li><a href="./faq.md">FAQ</a></li><li><a href="./video-compression.md">Video compression guide</a></li><li><a href="./privacy.html">Privacy Policy</a></li></ul><p class="meta">Last verified against repository behavior: 2026-12-08.</p><nav class="formats" aria-label="Document formats"><a href="./photo-cleanup.md">Read as Markdown</a><a href="./llms.txt">Reference index</a></nav></main>
+<footer><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="mailto:jamiescou@gmail.com">Support</a><a href="./llms.txt">llms.txt</a><a href="./lumasnap.md">Product (MD)</a><a href="./llms-full.txt">Full reference</a></footer>
+</body>
+</html>
