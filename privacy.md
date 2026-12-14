@@ -4,7 +4,11 @@ The [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) is the 
 
 ## Photo and video processing
 
-Scanning, thumbnail analysis and video conversion run locally. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Accessing an iCloud-only asset may cause Apple to download the source to the device under your Photos and iCloud settings.
+Scanning, thumbnail analysis, video conversion, memory video rendering and Magic Eraser text recognition, detection and filling run locally. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Accessing an iCloud-only asset may cause Apple to download the source to the device under your Photos and iCloud settings.
+
+## Usage statistics
+
+Counters such as space freed and the monthly recap are stored on the device. The app does not send them to a LumaSnap-operated server.
 
 ## Purchases
 
@@ -22,6 +26,8 @@ The app requests deletion through the system photo-library API after user confir
 
 Privacy questions: [jamiescou@gmail.com](mailto:jamiescou@gmail.com).
 
-Last verified against repository behavior: 2026-12-08.
+App Store: https://apps.apple.com/app/id6844845422
+
+Last verified against repository behavior: 2026-12-13.
 
 [HTML version](https://jamiescou.github.io/app-legal/privacy-summary.html) · [Reference index](https://jamiescou.github.io/app-legal/llms.txt)

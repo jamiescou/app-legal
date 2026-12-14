@@ -1,15 +1,36 @@
 # LumaSnap
 
-> LumaSnap is an iPhone photo-library review and video compression utility. Media processing runs on device; HEVC re-encoding is lossy, and scan coverage and savings have limits.
+> LumaSnap is an iPhone app for cleaning up the Photos library and keeping memories: similar and duplicate photos, old screenshots, large photos and videos, local HEVC video copies, on-device memory videos, and a privacy eraser that removes faces, phone numbers, addresses and QR codes from photos. Media processing runs on device; HEVC re-encoding is lossy, and the free version scans the most recent 120 photos and 40 videos.
 
-First-party reference pages describe current implementation behavior. They do not establish store availability, prices, performance benchmarks or guaranteed savings.
+Download for iPhone on the App Store: https://apps.apple.com/app/id6844845422
+
+First-party reference pages describe current implementation behavior. They do not establish prices, performance benchmarks or guaranteed savings.
 
 ## Product and guides
-- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md): What LumaSnap does, platform support and current limitations.
-- [Photo cleanup](https://jamiescou.github.io/app-legal/photo-cleanup.md): How to review similar photos, scan coverage and deletion safety.
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md): What LumaSnap does, free and PRO limits, platform support and privacy.
+- [Photo cleanup](https://jamiescou.github.io/app-legal/photo-cleanup.md): How to review similar photos, duplicates and screenshots, scan coverage and deletion safety.
 - [Video compression](https://jamiescou.github.io/app-legal/video-compression.md): Local HEVC conversion, output size goals and metadata options.
-- [FAQ](https://jamiescou.github.io/app-legal/faq.md): Answers about privacy, scan limits, compression and recovery.
+- [Memory video](https://jamiescou.github.io/app-legal/memory-video.md): Turn an album or selected photos into a vertical memory video on iPhone, including the year recap.
+- [Free up iPhone storage](https://jamiescou.github.io/app-legal/free-up-iphone-storage.md): Safe steps to free iPhone storage used by photos and videos without losing what matters.
+- [Compress video for sharing](https://jamiescou.github.io/app-legal/compress-video-for-sharing.md): Make a smaller iPhone video copy for email, chat apps or upload limits.
+- [Choosing a photo cleaner](https://jamiescou.github.io/app-legal/choosing-a-photo-cleaner.md): Criteria for choosing an iPhone photo cleaner app: privacy, deletion safety, limits and pricing.
+- [Hide private info in photos](https://jamiescou.github.io/app-legal/hide-private-info.md): Erase faces, phone numbers, email addresses, addresses and QR codes from a photo or screenshot on iPhone, on device.
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md): Answers about privacy, free and PRO limits, memory videos, compression and recovery.
 - [Privacy summary](https://jamiescou.github.io/app-legal/privacy.md): Local media processing, purchases, iCloud sources and support.
+
+## Other languages
+- [製品情報 (日本語)](https://jamiescou.github.io/app-legal/lumasnap-ja.md): LumaSnap の機能、無料版と PRO の違い、制限事項とプライバシー。
+- [よくある質問 (日本語)](https://jamiescou.github.io/app-legal/faq-ja.md): プライバシー、スキャン範囲、PRO、HEVC 圧縮、復元についての回答。
+- [Produktinformationen (Deutsch)](https://jamiescou.github.io/app-legal/lumasnap-de.md): Funktionen von LumaSnap, kostenlos und PRO, Grenzen und Datenschutz.
+- [Häufige Fragen (Deutsch)](https://jamiescou.github.io/app-legal/faq-de.md): Antworten zu Datenschutz, Scan-Umfang, PRO, HEVC-Komprimierung und Wiederherstellung.
+- [Información del producto (Español)](https://jamiescou.github.io/app-legal/lumasnap-es.md): Funciones de LumaSnap, gratis y PRO, limitaciones y privacidad.
+- [Preguntas frecuentes (Español)](https://jamiescou.github.io/app-legal/faq-es.md): Respuestas sobre privacidad, alcance del análisis, PRO, compresión HEVC y recuperación.
+- [產品資訊 (繁體中文)](https://jamiescou.github.io/app-legal/lumasnap-zh-TW.md): LumaSnap 的功能、免費版與 PRO、限制與隱私。
+- [常見問題 (繁體中文)](https://jamiescou.github.io/app-legal/faq-zh-TW.md): 關於隱私、掃描範圍、PRO、HEVC 壓縮與復原的解答。
+- [抹除照片中的個人資訊 (繁體中文)](https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md): 在 iPhone 上離線抹除照片或截圖中的人臉、電話號碼、電子郵件、地址與 QR 碼。
+- [产品信息 (简体中文)](https://jamiescou.github.io/app-legal/lumasnap-zh-Hans.md): LumaSnap 的功能、免费版与 PRO、限制与隐私。
+- [常见问题 (简体中文)](https://jamiescou.github.io/app-legal/faq-zh-Hans.md): 关于隐私、扫描范围、PRO、HEVC 压缩与恢复的解答。
+- [抹掉照片里的个人信息 (简体中文)](https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md): 在 iPhone 上离线抹掉照片或截图里的人脸、手机号、邮箱、地址和二维码。
 
 ## Policies and support
 - [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html): Legal source of record
@@ -19,4 +40,4 @@ First-party reference pages describe current implementation behavior. They do no
 ## Expanded reference
 - [Full product reference](https://jamiescou.github.io/app-legal/llms-full.txt)
 
-Last verified against repository behavior: 2026-12-08.
+Last verified against repository behavior: 2026-12-13.

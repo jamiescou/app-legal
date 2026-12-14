@@ -1,6 +1,6 @@
 # LumaSnap: product reference
 
-Last verified against repository behavior: 2026-12-08.
+Last verified against repository behavior: 2026-12-13.
 
 Legal sources of record: https://jamiescou.github.io/app-legal/privacy.html and https://jamiescou.github.io/app-legal/terms.html.
 
@@ -11,46 +11,50 @@ Source: https://jamiescou.github.io/app-legal/lumasnap.md
 
 # LumaSnap: product facts
 
-LumaSnap helps iPhone users review similar recent photos and create smaller HEVC video copies on their device. Users review suggestions and decide what to keep or delete.
+LumaSnap is an iPhone app for cleaning up the Photos library and keeping memories. It finds similar and duplicate photos, old screenshots, large photos and screen recordings, creates smaller HEVC copies of videos, and turns an album or selected photos into a short memory video. Analysis and rendering run on the device. Users review suggestions and decide what to keep or delete.
 
 ## What LumaSnap does
 
-- Groups some visually similar recent photos using thumbnail analysis.
-- Suggests a likely sharpest photo in each group for the user to review.
-- Provides a swipe review workflow with a deletion queue.
-- Creates compressed HEVC video copies on iOS using Apple's AVFoundation pipeline.
-- Lets users keep both video copies or request deletion of the original through the system photo library.
+- Groups visually similar photos and duplicate copies (the same image saved or downloaded more than once), and suggests a likely sharpest photo in each group for the user to review.
+- Lists screenshots, Live Photos, large photos (6 MB or more), documents and other categories for quick review.
+- Never pre-selects photos marked as Favorites in Photos; favorites in a similar group are kept by default.
+- Provides a swipe review workflow with a deletion queue and a single system confirmation.
+- Finds large videos, screen recordings and likely duplicate video takes.
+- Creates compressed HEVC video copies on iOS using Apple's AVFoundation pipeline, with space-saving presets or a target-size goal.
+- Makes a vertical 1080×1920 memory video from an album or selected photos, with slow zoom-and-pan motion, crossfades and an optional title, and saves it to Photos. In December and January, a year recap card on the overview screen builds the same kind of video from photos taken during the year. See the [memory video guide](https://jamiescou.github.io/app-legal/memory-video.md).
+- Magic Eraser marks faces, portrait avatars, phone numbers, email addresses, street addresses, ID-like numbers, QR codes and text in a photo, fills the selected areas on device, and saves the result as a new copy. See [how to hide private info in photos](https://jamiescou.github.io/app-legal/hide-private-info.md).
+- Shows device storage, space freed so far, and an optional monthly recap notification.
 
-## Current scope and limits
+## Free and PRO
 
-The current scan checks up to 120 recent images and 40 recent videos. It is not a complete library audit or a measurement of device free storage. Limited photo access restricts the scan to authorized items. Some photo sizes and projected savings are estimates.
+The free version scans the most recent 120 photos and 40 videos, and allows a daily amount of cleanup (currently 15 photo deletions and 2 video compressions per day). Free memory videos use up to 20 photos and carry a small "Made with LumaSnap" watermark. Magic Eraser and the other creative tools share 3 free runs per day.
 
-The app uses a perceptual difference hash, capture times and a thumbnail sharpness heuristic. Similarity suggestions can miss duplicates or group unrelated images. A sharpness score does not understand the personal value of a photo.
+LumaSnap PRO scans the whole visible photo library (Photos excludes Hidden and Recently Deleted items), removes the daily limits, and makes memory videos with up to 150 photos and no watermark. PRO is available as an auto-renewing subscription or a one-time lifetime purchase. Current prices and trial eligibility are shown on the App Store and on the in-app purchase screen.
 
-The native video encoder is implemented for iOS. An Android project exists, but an equivalent native Android video encoder is not currently implemented.
+## Limits
+
+Similarity uses a perceptual difference hash, capture times and a thumbnail sharpness heuristic. It can miss duplicates or group different moments. A sharpness score does not understand the personal value of a photo. Some photo sizes and projected savings are estimates, not a measurement of free device storage.
+
+The native video encoder and memory video renderer are implemented for iOS. An Android project exists, but equivalent Android encoders are not implemented.
 
 ## Compression and metadata
 
-HEVC re-encoding is lossy. Output size, detail, color, HDR behavior and audio may vary with the source and settings. No fixed saving percentage or exact output size is guaranteed. A target-size setting is a goal; verify the final file before relying on a sharing limit.
-
-When enabled, the metadata option copies the source asset's creation date and GPS location to the new Photos asset. This is not a promise to preserve every metadata field. Inspect the saved video before deleting the original.
+HEVC re-encoding is lossy. Output size, detail, color, HDR behavior and audio may vary with the source and settings. No fixed saving percentage or exact output size is guaranteed. When enabled, the metadata option copies the source's creation date and GPS location to the new Photos asset; it does not promise to preserve every metadata field.
 
 ## Privacy boundary
 
-Photo analysis and video conversion run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Apple may download an iCloud-only source to the device when it is requested. Purchases and entitlement validation may use Apple and, when configured, RevenueCat. Local media processing does not mean that every app operation is network-free.
-
-## Pricing and availability
-
-Use a verified App Store listing and the live purchase screen for current availability, prices and trial eligibility. This reference does not establish a public release date, App Store URL, star rating, download count or fixed subscription price.
+Photo analysis, video conversion and memory video rendering run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server and does not require an account. Apple may download an iCloud-only source to the device when it is requested. Purchases and entitlement validation may use Apple and, when configured, RevenueCat.
 
 ## Related resources
 
+- [Free up iPhone storage](https://jamiescou.github.io/app-legal/free-up-iphone-storage.md)
 - [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
 - [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
+- [Memory video guide](https://jamiescou.github.io/app-legal/memory-video.md)
+- [How to choose a photo cleaner](https://jamiescou.github.io/app-legal/choosing-a-photo-cleaner.md)
+- [Hide private info in photos](https://jamiescou.github.io/app-legal/hide-private-info.md)
 - [FAQ](https://jamiescou.github.io/app-legal/faq.md)
 - [Privacy summary](https://jamiescou.github.io/app-legal/privacy.md)
-- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
-- [Terms of Use](https://jamiescou.github.io/app-legal/terms.html)
 
 
 ---
@@ -59,28 +63,33 @@ Source: https://jamiescou.github.io/app-legal/photo-cleanup.md
 
 # How to review similar photos with LumaSnap
 
-LumaSnap compares recent photo thumbnails locally and suggests some visually similar groups for you to inspect. The current scan checks up to 120 recent images; it does not scan every photo in a large library.
+LumaSnap compares photo thumbnails locally and suggests groups of similar photos, exact duplicates, old screenshots and large photos for you to inspect. The free version scans the most recent 120 photos; LumaSnap PRO scans the whole visible library.
 
 ## Review workflow
 
 1. Grant photo-library access. Limited access shows only the items you authorize.
-2. Open the Photos tab and inspect the proposed groups.
+2. Open the Photos tab and choose Similar, Categories, Junk or Swipe.
 3. Tap a thumbnail to inspect it and choose which photo to keep.
 4. Review the selected items before starting cleanup.
 5. Confirm the system photo-library deletion prompt if you want to proceed.
 
 ## How grouping works
 
-The current implementation calculates a 64-bit difference hash and a thumbnail sharpness heuristic. It groups candidates within a 15-minute capture-time window with a hash Hamming distance of 11 or less. These are implementation details, not a claim of perfect detection.
+The current implementation calculates a 64-bit difference hash and a thumbnail sharpness heuristic. It groups candidates within a 15-minute capture-time window with a hash Hamming distance of 11 or less. Duplicate copies, such as an image saved twice or shared back from a chat app, are matched by an identical visual fingerprint regardless of capture time; the oldest copy or a favorite is kept by default. These are implementation details, not a claim of perfect detection.
 
 Similar images can be different memories. The suggested best image is based on thumbnail sharpness, not semantic understanding, facial expressions or personal value. Review every suggested deletion yourself.
 
+## Favorites and screenshots
+
+Photos marked as Favorites in Apple Photos are never pre-selected for deletion. Screenshots older than 30 days are pre-selected in the Junk view because they are often no longer needed; you can deselect any of them.
+
 ## Estimates and recovery
 
-Photo sizes may be estimated from image dimensions. They are not an exact measurement of bytes that will immediately become free on the device. Apple's Photos library controls Recently Deleted retention, recovery and iCloud synchronization. Review [Apple's photo-deletion guidance](https://support.apple.com/en-us/104967) and keep backups of important media.
+Photo sizes may be estimated from image dimensions. They are not an exact measurement of bytes that will immediately become free on the device. Deleted items move to Recently Deleted in Photos, where Apple controls retention and recovery. Empty Recently Deleted to free the space sooner. Review [Apple's photo-deletion guidance](https://support.apple.com/en-us/104967) and keep backups of important media.
 
 ## Related resources
 
+- [Free up iPhone storage](https://jamiescou.github.io/app-legal/free-up-iphone-storage.md)
 - [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
 - [FAQ](https://jamiescou.github.io/app-legal/faq.md)
 - [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
@@ -98,13 +107,13 @@ On iOS, LumaSnap uses Apple's AVFoundation pipeline to create an HEVC-compressed
 ## Basic workflow
 
 1. Grant access to the video in your Photos library.
-2. Choose a video from the recent large-video list. The current scan checks up to 40 recent videos.
+2. Choose a video from the large-video list. The free version scans the 40 most recent videos; PRO scans the whole visible library. Screen recordings and likely duplicate takes are listed separately.
 3. Choose a space-saving preset or a target-size goal.
 4. Start compression and wait for the saved result.
 5. Inspect the new copy in Photos, including picture, audio, orientation, date and location.
 6. Keep both copies or request deletion of the original.
 
-Batch selection processes selected videos sequentially using the balanced preset and metadata preservation. The batch result reports successful and failed jobs separately. Failed jobs should not be treated as saved copies.
+Batch selection processes selected videos sequentially using the balanced preset and metadata preservation. The batch result reports successful and failed jobs separately. The free version compresses 2 videos per day; PRO removes the daily limit.
 
 ## Is compression lossless?
 
@@ -112,7 +121,7 @@ No. HEVC re-encoding is lossy. Quality, color, HDR behavior, audio and file size
 
 ## Does a target size mean an exact size?
 
-No. A target is a goal, not a guarantee of a file at or below that size. Duration, audio bitrate, container overhead and codec constraints can change the output. Check the final file against your messaging or email service's actual limit.
+No. A target is a goal, not a guarantee of a file at or below that size. Duration, audio bitrate, container overhead and codec constraints can change the output. See [compressing a video for sharing](https://jamiescou.github.io/app-legal/compress-video-for-sharing.md).
 
 ## What metadata is preserved?
 
@@ -120,14 +129,240 @@ When enabled, the metadata option copies the source asset's creation date and GP
 
 ## Platform and connectivity
 
-The native HEVC encoder is implemented for iOS. Android video compression is not currently implemented. Media conversion runs locally, but requesting an iCloud-only source can involve a download to the device. Do not interpret local conversion as a guarantee that all media is available offline.
+The native HEVC encoder is implemented for iOS. Android video compression is not currently implemented. Media conversion runs locally, but requesting an iCloud-only source can involve a download to the device.
+
+## Related resources
+
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Compress a video for sharing](https://jamiescou.github.io/app-legal/compress-video-for-sharing.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
+- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/memory-video.md
+
+# Make a memory video from an album on iPhone
+
+LumaSnap can turn an album, or a set of photos you select, into a short vertical video that you can keep or share. The video is rendered on the iPhone and saved to Photos. Nothing is uploaded to a LumaSnap-operated server.
+
+## What the video looks like
+
+- Vertical 1080×1920 at 30 frames per second, suited to Stories, Reels, Shorts and phone screens.
+- Each photo gets a slow zoom-and-pan motion and a crossfade into the next photo.
+- Photos that do not fill the vertical frame are placed over a blurred copy of themselves instead of black bars.
+- An optional title appears at the start.
+- There is no music track. You can add music afterwards in Photos, iMovie or a social app.
+
+## How to make one
+
+1. Open the Photos tab in LumaSnap. Tap the movie icon at the top to choose an album, or select two or more photos in a category and tap the movie button next to the selection.
+2. Enter a title if you want one.
+3. Wait while the video is rendered on the device, then preview it.
+4. Save it to Photos or share it directly.
+
+Photos are ordered by capture date. When an album has more photos than the video limit, LumaSnap samples evenly across the album so the video covers the whole period rather than just the first photos.
+
+## Year recap
+
+In December and January, the overview screen shows a year recap card. It collects photos taken during that calendar year, skips screenshots, and opens the same memory video editor with a title such as "My 2026". In January, the recap covers the previous year.
+
+## Free and PRO limits
+
+Free memory videos use up to 20 photos and carry a small "Made with LumaSnap" watermark. With LumaSnap PRO, a video can use up to 150 photos and has no watermark.
+
+## Limits and notes
+
+- iCloud-only photos may need to download from iCloud before rendering, which needs a network connection and takes longer.
+- Rendering a long video uses the device's processor and battery; keep the app open until it finishes.
+- Memory videos are available on iPhone only.
+
+## Related resources
+
+- [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/free-up-iphone-storage.md
+
+# How to free up iPhone storage without losing photos you care about
+
+When iPhone storage is full, photos and videos are usually the largest category. This guide lists safe steps in order, from the ones that need no app to the ones LumaSnap helps with. Keep a backup before deleting anything.
+
+## 1. Check what is using space
+
+Open Settings → General → iPhone Storage. Photos, messages and a few large apps usually account for most of the space. The figure updates with a delay after deletion.
+
+## 2. Empty Recently Deleted
+
+Items you delete in Photos stay in Recently Deleted for up to about 30 days and still use storage. Open Photos → Albums → Recently Deleted and delete the items there only when you are sure you do not need them.
+
+## 3. Remove old screenshots
+
+Screenshots pile up quickly and are rarely needed after a few weeks. LumaSnap lists screenshots separately and pre-selects those older than 30 days, so recent ones you may still need are left alone.
+
+## 4. Review similar and duplicate photos
+
+Burst shots, near-identical retakes and images saved twice from chat apps waste space. LumaSnap groups visually similar photos and duplicate copies, suggests the sharpest photo in each group, and keeps Favorites by default. Review each group before deleting; similarity is a heuristic.
+
+## 5. Shrink or remove large videos
+
+A few minutes of 4K video can use several gigabytes. LumaSnap lists large videos, screen recordings and likely duplicate takes. It can also create a smaller HEVC copy of a video; compare the copy with the original before deleting the original, because HEVC re-encoding is lossy.
+
+## 6. Review large photos and Live Photos
+
+Photos of 6 MB or more, such as ProRAW or high-resolution images, and Live Photos you never play can be reviewed as separate categories.
+
+## 7. Consider iCloud Photos optimization
+
+If you use iCloud Photos, Settings → Photos → Optimize iPhone Storage keeps smaller versions on the device and full-resolution originals in iCloud. This depends on available iCloud storage.
+
+## What to avoid
+
+- Do not delete originals before checking a compressed copy.
+- Do not rely on an automatic best-photo pick for photos that matter; review them yourself.
+- Remember that deleted items only free space after Recently Deleted is emptied or the items expire.
+
+## Related resources
+
+- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
+- [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
+- [How to choose a photo cleaner](https://jamiescou.github.io/app-legal/choosing-a-photo-cleaner.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/compress-video-for-sharing.md
+
+# Compress an iPhone video for email, chat apps or upload limits
+
+Email services, chat apps and upload forms often limit attachment size. LumaSnap can create a smaller HEVC copy of a video on the iPhone, aimed at a size goal such as 10 MB or 25 MB. The original stays in Photos until you delete it.
+
+## Steps
+
+1. Open the Video Lab tab in LumaSnap and choose the video.
+2. Pick a space-saving preset, or choose a target size close to the limit you need to meet.
+3. Optionally keep the original creation date and location on the new copy.
+4. Wait for the conversion, then check the new copy in Photos before sharing it.
+
+## Choosing a size goal
+
+- Pick a goal slightly below the actual limit, because a target size is a goal rather than an exact result.
+- Long videos compressed to a small size lose noticeably more detail. Trimming the video first in Photos often gives a better result than compressing a long clip.
+- Many chat apps compress videos again when you send them. Sending as a file or document, where the app offers it, usually avoids a second compression.
+
+## Compatibility
+
+HEVC (H.265) plays on current Apple devices and most modern devices and browsers, but some older devices, software or web forms may not accept it. If a recipient cannot play the copy, share the original or export a different format with another tool.
+
+## Limits
+
+- HEVC re-encoding is lossy: picture, audio, color and HDR behavior can change.
+- The free version allows 2 video compressions per day; LumaSnap PRO removes the daily limit.
+- Conversion runs on the iPhone and needs the source downloaded if it is stored only in iCloud.
+
+## Related resources
+
+- [Video compression guide](https://jamiescou.github.io/app-legal/video-compression.md)
+- [Free up iPhone storage](https://jamiescou.github.io/app-legal/free-up-iphone-storage.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/choosing-a-photo-cleaner.md
+
+# How to choose an iPhone photo cleaner app
+
+Photo cleaner apps need broad access to your photo library, so the choice is mainly about trust, transparency and control. These criteria apply to any app, including LumaSnap. Check each app's current App Store listing and privacy policy yourself, because features and pricing change.
+
+## Criteria to check
+
+1. Where processing happens. Prefer apps that analyze photos on the device and state clearly that photos are not uploaded. Check the App Store privacy label and the privacy policy.
+2. Whether an account is required. An app that works without an account collects less personal data.
+3. How deletion works. Good apps never delete without your confirmation and rely on the iOS Recently Deleted album so mistakes can be undone.
+4. Protection for important photos. Look for rules that keep Favorites and recent screenshots out of automatic selections.
+5. Honest limits. Similarity detection and best-photo picks are heuristics. Be cautious with apps that promise exact savings or perfect duplicate detection.
+6. What is free. Many cleaners limit the free version. Check what the free tier scans and how much it lets you delete before you pay.
+7. Pricing model. Compare weekly, monthly and yearly subscriptions with any one-time purchase, and check the cancellation path in iPhone Settings.
+8. Extra features you will use. Video compression, screen-recording cleanup or memory videos may matter more than a long feature list.
+
+## How LumaSnap answers these questions
+
+- Processing: photo analysis, video conversion and memory video rendering run on device; no upload to a LumaSnap-operated server.
+- Account: none required.
+- Deletion: through the iOS photo-library API with a system confirmation; items go to Recently Deleted.
+- Protection: Favorites are never pre-selected; only screenshots older than 30 days are pre-selected.
+- Limits: documented in the [product facts](https://jamiescou.github.io/app-legal/lumasnap.md), including the lossy nature of HEVC compression.
+- Free tier: scans the most recent 120 photos and 40 videos with a daily cleanup allowance.
+- Pricing: PRO as an auto-renewing subscription or a one-time lifetime purchase; prices are shown in the App Store.
+- Extras: HEVC video copies, screen recording and duplicate video detection, memory videos and a year recap.
+
+## Related resources
+
+- [Free up iPhone storage](https://jamiescou.github.io/app-legal/free-up-iphone-storage.md)
+- [Privacy summary](https://jamiescou.github.io/app-legal/privacy.md)
+- [FAQ](https://jamiescou.github.io/app-legal/faq.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/hide-private-info.md
+
+# How to hide faces, phone numbers and QR codes in a photo on iPhone
+
+Before you share a screenshot or photo, you can remove private details with LumaSnap's Magic Eraser. It marks faces, phone numbers, email addresses, street addresses, long ID or card numbers and QR codes, then fills the marked areas from the surrounding image. Detection and erasing run on the iPhone; the photo is not uploaded. The result is saved as a new copy, and the original photo is not changed.
+
+## Who this is for
+
+- People sharing chat, order or delivery screenshots that show a phone number, address or email.
+- Parents and travelers posting photos with bystanders' or children's faces.
+- Anyone posting a photo that contains a personal QR code, such as a payment, contact or ticket code.
+
+It is not a redaction tool for legal or compliance documents. Automatic detection can miss things, so review every result.
+
+## Steps
+
+1. In LumaSnap, open Magic Eraser and choose a photo or screenshot.
+2. Tap Privacy scan. It marks faces, contact details and ID-like numbers, and QR codes and barcodes in one pass.
+3. Or tap one type: Faces, Portrait avatars, Contact & IDs, QR & barcodes or Text. Text marks all recognized text, so it is not part of Privacy scan.
+4. Tap any mark you want to keep to remove it. Use the brush to paint over anything the scan missed.
+5. Tap Erase. Hold the compare button to see the original, and use Undo if needed.
+6. Tap Save. A new JPEG is added to Photos. Share that copy, not the original.
+
+## What gets detected
+
+- Faces, and small portrait avatars such as profile pictures in a chat screenshot.
+- Phone numbers, links, email addresses and street addresses found in recognized text. Only the sensitive part of a line is marked, not the whole line.
+- Digit sequences of 7 or more characters, such as ID, card, order or account numbers.
+- QR codes and common barcodes.
+
+Detection uses Apple's on-device Vision framework. Small, blurry, rotated, handwritten or stylized text, partly hidden faces and unusual address formats can be missed. Common words can occasionally be marked by mistake.
+
+## Limits
+
+- The erased area is filled from nearby pixels. It is not blur or mosaic. On plain backgrounds the fill is usually hard to notice; on detailed backgrounds, people or text it can look smudged or repeated.
+- Photos larger than 4096 pixels on the long side are scaled down for processing.
+- The saved copy is a new JPEG dated at the time of saving. LumaSnap does not copy the original's location to it.
+- The original photo stays in your library with the private details. Delete it yourself if you no longer need it.
+- Free users get 3 runs a day, shared with LumaSnap's other creative tools. One run is counted per photo when it is first erased successfully. LumaSnap PRO has no daily limit.
+
+## Privacy
+
+Text recognition, detection and filling run on the iPhone. LumaSnap does not upload the photo to a LumaSnap-operated server and does not need an account or a network connection for this feature. See the [privacy summary](https://jamiescou.github.io/app-legal/privacy.md).
 
 ## Related resources
 
 - [Product facts](https://jamiescou.github.io/app-legal/lumasnap.md)
 - [FAQ](https://jamiescou.github.io/app-legal/faq.md)
-- [Photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md)
-- [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html)
+- [繁體中文版](https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md)
+- [简体中文版](https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md)
 
 
 ---
@@ -138,23 +373,43 @@ Source: https://jamiescou.github.io/app-legal/faq.md
 
 ## What is LumaSnap?
 
-LumaSnap is an iPhone photo-library review and video compression utility. It helps you inspect similar recent photos and create smaller video copies locally. You decide what to keep or delete.
+LumaSnap is an iPhone app for cleaning up the Photos library and keeping memories. It finds similar and duplicate photos, old screenshots, large photos and screen recordings, creates smaller HEVC video copies, and turns albums into memory videos. You decide what to keep or delete.
 
 ## Does LumaSnap upload my photos or videos?
 
-Photo analysis and video conversion run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Apple may download iCloud-only sources to the device, and purchases may involve Apple and, when configured, RevenueCat. See the [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html).
+No. Photo analysis, video conversion and memory video rendering run on device. LumaSnap does not upload photo or video files to a LumaSnap-operated server and does not require an account. Apple may download iCloud-only sources to the device, and purchases may involve Apple and, when configured, RevenueCat. See the [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html).
 
 ## Does LumaSnap scan my entire library?
 
-No. The current scan checks up to 120 recent images and 40 recent videos. Limited photo access restricts the scan to authorized items. A clean scan is not proof that the rest of the library has no duplicates or large videos.
+The free version scans the most recent 120 photos and 40 videos. LumaSnap PRO scans the whole visible library; Photos excludes Hidden and Recently Deleted items. Limited photo access restricts any scan to the items you authorize.
+
+## What is free and what needs PRO?
+
+Free: recent-media scan, similar-photo review, about 15 photo deletions and 2 video compressions per day, and memory videos of up to 20 photos with a small watermark. PRO: full-library scan, no daily limits, and memory videos of up to 150 photos without a watermark.
+
+## Is there a one-time purchase instead of a subscription?
+
+Yes. PRO is offered as an auto-renewing subscription or a one-time lifetime purchase. Prices and trial eligibility depend on your App Store region and are shown on the purchase screen.
 
 ## How does LumaSnap select similar photos?
 
 The app compares thumbnail-level perceptual hashes and capture times. Similarity and sharpness are heuristics. They can produce false positives or miss duplicates; review every suggested deletion yourself.
 
+## How do I remove a phone number, address or QR code from a screenshot?
+
+Open Magic Eraser in LumaSnap, choose the screenshot and tap Privacy scan. It marks faces, phone numbers, email addresses, street addresses, digit sequences of 7 or more characters and QR codes on the iPhone. Review the marks, tap Erase, then Save to create a new copy; the original is not changed. The erased area is filled from the surrounding image rather than blurred, and detection can miss items. See [how to hide private info in photos](https://jamiescou.github.io/app-legal/hide-private-info.md).
+
+## Will LumaSnap delete my Favorites?
+
+Photos marked as Favorites in Apple Photos are never pre-selected for deletion. You can still select one manually, and every deletion needs your confirmation in the system prompt.
+
 ## Does the best-photo suggestion understand my memories?
 
 No. It uses a thumbnail sharpness score. It cannot determine which image has the most personal value, the best expression or the moment you want to keep.
+
+## Can I make a video from an album or selected photos?
+
+Yes. LumaSnap can turn an album or a set of selected photos into a vertical 1080×1920 memory video with slow zoom-and-pan motion, crossfades and an optional title. The video is rendered on the iPhone and saved to Photos. It has no music. See the [memory video guide](https://jamiescou.github.io/app-legal/memory-video.md).
 
 ## Is HEVC compression lossless?
 
@@ -166,31 +421,31 @@ Not necessarily. A target size is a goal. Source characteristics, duration, audi
 
 ## Does the app preserve the video's original date and GPS?
 
-When enabled, the current metadata option copies the original asset's creation date and location to the new Photos asset. It does not guarantee preservation of every metadata field. Verify the result in Photos.
+When enabled, the metadata option copies the original asset's creation date and location to the new Photos asset. It does not guarantee preservation of every metadata field. Verify the result in Photos.
 
 ## When does storage actually become free?
 
-Creating a compressed copy does not itself remove the original. Photos may retain deleted originals in Recently Deleted, and system storage reporting can update later. Projected savings are not a guarantee of immediately available device space.
+Creating a compressed copy does not itself remove the original. Deleted items stay in Recently Deleted in Photos until that album is emptied or the items expire, and system storage reporting can update later. Projected savings are not a guarantee of immediately available device space.
 
 ## Can I recover deleted media?
 
 Deletion uses the system photo-library API and requires confirmation. Apple's Photos app manages Recently Deleted retention and recovery. Keep backups and see [Apple's recovery guidance](https://support.apple.com/en-us/104967).
 
-## Can LumaSnap compress videos on Android?
+## Does LumaSnap work on Android?
 
-The native video encoder is currently implemented for iOS. An equivalent Android encoder is not implemented, so Android video compression should not be assumed available.
+No. The video encoder, memory video renderer and Magic Eraser are implemented for iOS only, and LumaSnap is distributed for iPhone.
 
 ## How can I restore or cancel a subscription?
 
-Use Restore Purchases on the app's paywall with the Apple account that made the purchase. Manage or cancel subscriptions in iPhone Settings → Apple Account → Subscriptions. Available plans and trials depend on the live App Store offering.
+Use Restore Purchases on the app's purchase screen with the Apple account that made the purchase. Manage or cancel subscriptions in iPhone Settings → Apple Account → Subscriptions.
 
 ## Where can I get help?
 
-Email [jamiescou@gmail.com](mailto:jamiescou@gmail.com). Include the app version, iOS version and a description of the issue. Do not send private photos or videos unless you deliberately choose to share them with support.
+Email [jamiescou@gmail.com](mailto:jamiescou@gmail.com), or use Send Feedback in the app's settings. Include the app version, iOS version and a description of the issue. Do not send private photos or videos unless you deliberately choose to share them with support.
 
 ## Where are the product facts and policies?
 
-Read the [product facts](https://jamiescou.github.io/app-legal/lumasnap.md), [photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md), [video compression guide](https://jamiescou.github.io/app-legal/video-compression.md), [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) and [Terms of Use](https://jamiescou.github.io/app-legal/terms.html).
+Read the [product facts](https://jamiescou.github.io/app-legal/lumasnap.md), [photo cleanup guide](https://jamiescou.github.io/app-legal/photo-cleanup.md), [video compression guide](https://jamiescou.github.io/app-legal/video-compression.md), [memory video guide](https://jamiescou.github.io/app-legal/memory-video.md), [privacy eraser guide](https://jamiescou.github.io/app-legal/hide-private-info.md), [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) and [Terms of Use](https://jamiescou.github.io/app-legal/terms.html).
 
 
 ---
@@ -203,7 +458,11 @@ The [Privacy Policy](https://jamiescou.github.io/app-legal/privacy.html) is the 
 
 ## Photo and video processing
 
-Scanning, thumbnail analysis and video conversion run locally. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Accessing an iCloud-only asset may cause Apple to download the source to the device under your Photos and iCloud settings.
+Scanning, thumbnail analysis, video conversion, memory video rendering and Magic Eraser text recognition, detection and filling run locally. LumaSnap does not upload photo or video files to a LumaSnap-operated server. Accessing an iCloud-only asset may cause Apple to download the source to the device under your Photos and iCloud settings.
+
+## Usage statistics
+
+Counters such as space freed and the monthly recap are stored on the device. The app does not send them to a LumaSnap-operated server.
 
 ## Purchases
 
@@ -220,3 +479,570 @@ The app requests deletion through the system photo-library API after user confir
 ## Contact
 
 Privacy questions: [jamiescou@gmail.com](mailto:jamiescou@gmail.com).
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap-ja.md
+
+# LumaSnap 製品情報
+
+LumaSnap は、iPhone の写真ライブラリを整理し、思い出を残すためのアプリです。似ている写真や重複した写真、古いスクリーンショット、容量の大きい写真、画面収録を見つけ、動画の小さな HEVC コピーを作成し、アルバムや選択した写真から短い思い出ムービーを作ります。解析とレンダリングは端末上で行われ、何を残して何を削除するかはユーザーが決めます。
+
+## 主な機能
+
+- 似ている写真と重複コピーをグループ化し、各グループで最もシャープと思われる写真を提案します。
+- スクリーンショット、Live Photos、6 MB 以上の大きな写真などをカテゴリ別に確認できます。
+- 写真アプリで「お気に入り」にした写真は自動選択されません。
+- スワイプで確認し、削除はシステムの確認画面で一度にまとめて実行します。
+- 大きな動画、画面収録、重複の可能性がある動画を見つけます。
+- Apple の AVFoundation を使い、端末上で動画の HEVC 圧縮コピーを作成します。
+- アルバムや選択した写真から縦型 1080×1920 の思い出ムービーを作成し、写真アプリに保存します。12 月と 1 月には、その年の写真から作る年間振り返りカードが表示されます。
+- マジック消しゴム：写真内の顔、人物アイコン、電話番号、メールアドレス、住所、ID やカード番号、QR コード、文字を端末上で検出して消去し、新しい写真として保存します。元の写真は変更されません。
+
+## 無料版と PRO
+
+無料版は最新の写真 120 枚と動画 40 本をスキャンし、1 日あたりの整理量に上限があります（現在は写真の削除 15 枚、動画の圧縮 2 本）。無料の思い出ムービーは最大 20 枚で、小さな透かしが入ります。
+
+LumaSnap PRO はライブラリ全体をスキャンし、1 日の上限をなくし、最大 150 枚・透かしなしの思い出ムービーを作成できます。PRO は自動更新サブスクリプションまたは買い切りで購入できます。価格は App Store とアプリ内の購入画面に表示されます。
+
+## 制限事項
+
+類似判定と写真の提案はヒューリスティックであり、誤判定や見落としが起こり得ます。削除前に必ず確認してください。HEVC への再エンコードは非可逆で、圧縮率や出力サイズは保証されません。動画エンコーダーと思い出ムービーは iOS 専用です。
+
+## プライバシー
+
+写真の解析、動画の変換、思い出ムービーの作成は端末上で行われます。写真や動画のファイルを LumaSnap が運営するサーバーにアップロードすることはなく、アカウントも不要です。iCloud のみにある写真は Apple により端末へダウンロードされる場合があります。購入には Apple と、設定されている場合は RevenueCat が使われます。
+
+## 関連情報
+
+- [よくある質問](https://jamiescou.github.io/app-legal/faq-ja.md)
+- [Product facts (English)](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Privacy summary (English)](https://jamiescou.github.io/app-legal/privacy.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq-ja.md
+
+# LumaSnap よくある質問
+
+## LumaSnap とは何ですか？
+
+iPhone の写真ライブラリを整理し、思い出を残すためのアプリです。似ている写真や重複、古いスクリーンショット、大きな写真や画面収録を見つけ、動画の小さな HEVC コピーを作り、アルバムから思い出ムービーを作成します。削除するかどうかはユーザーが決めます。
+
+## 写真や動画はアップロードされますか？
+
+いいえ。写真の解析、動画の変換、思い出ムービーの作成は端末上で行われます。写真や動画のファイルを LumaSnap が運営するサーバーにアップロードすることはなく、アカウントも不要です。
+
+## ライブラリ全体をスキャンしますか？
+
+無料版は最新の写真 120 枚と動画 40 本をスキャンします。LumaSnap PRO は表示可能なライブラリ全体をスキャンします。「非表示」と「最近削除した項目」は対象外です。
+
+## 無料版でできることと PRO でできることは？
+
+無料版では最新メディアのスキャン、類似写真の確認、1 日あたり約 15 枚の写真削除と 2 本の動画圧縮、最大 20 枚・透かし入りの思い出ムービーが使えます。PRO ではライブラリ全体のスキャン、1 日の上限なし、最大 150 枚・透かしなしの思い出ムービーが使えます。
+
+## 買い切りはありますか？
+
+はい。PRO は自動更新サブスクリプションまたは買い切りで購入できます。価格と無料トライアルの有無は地域によって異なり、購入画面に表示されます。
+
+## スクリーンショットの電話番号や QR コードを消せますか？
+
+はい。LumaSnap の「マジック消しゴム」で写真を選び、「プライバシー一括」をタップすると、顔、電話番号、メールアドレス、住所、7 桁以上の番号、QR コードを端末上で検出します。印を確認して「消去」、「保存」で新しいコピーを作成します。元の写真は変更されません。消した部分はモザイクではなく周囲の画像で埋められ、検出漏れもあり得るので確認してください。
+
+## お気に入りの写真は削除されますか？
+
+写真アプリでお気に入りにした写真は自動選択されません。手動で選択することはできますが、削除には必ずシステムの確認が必要です。
+
+## HEVC 圧縮は可逆ですか？
+
+いいえ。HEVC への再エンコードは非可逆で、画質、音声、色、HDR、ファイルサイズが変わる場合があります。元の動画を削除する前に保存されたコピーを確認してください。
+
+## 削除した写真は復元できますか？
+
+削除した項目は写真アプリの「最近削除した項目」に一定期間残り、そこから復元できます。その期間中はストレージも解放されません。
+
+## サポートへの連絡方法は？
+
+アプリの設定にある「フィードバックを送信」からご連絡ください。アプリのバージョン、iOS のバージョン、問題の内容を記載してください。
+
+## Android 版はありますか？
+
+いいえ。LumaSnap は iPhone 向けにのみ提供されています。
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap-de.md
+
+# LumaSnap: Produktinformationen
+
+LumaSnap ist eine iPhone-App zum Aufräumen der Fotomediathek und zum Bewahren von Erinnerungen. Sie findet ähnliche und doppelte Fotos, alte Bildschirmfotos, große Fotos und Bildschirmaufnahmen, erstellt kleinere HEVC-Kopien von Videos und macht aus einem Album oder ausgewählten Fotos ein kurzes Erinnerungsvideo. Analyse und Rendering laufen auf dem Gerät. Was behalten oder gelöscht wird, entscheiden Sie.
+
+## Funktionen
+
+- Gruppiert ähnliche Fotos und doppelte Kopien und schlägt pro Gruppe das vermutlich schärfste Foto vor.
+- Zeigt Bildschirmfotos, Live Photos, große Fotos ab 6 MB und weitere Kategorien zur schnellen Prüfung.
+- In Fotos als Favoriten markierte Bilder werden nie vorausgewählt.
+- Prüfen per Wischen; gelöscht wird gesammelt nach einer einzigen Systembestätigung.
+- Findet große Videos, Bildschirmaufnahmen und wahrscheinlich doppelte Videoaufnahmen.
+- Erstellt komprimierte HEVC-Videokopien auf dem Gerät mit Apples AVFoundation.
+- Erstellt ein vertikales Erinnerungsvideo in 1080×1920 aus einem Album oder ausgewählten Fotos und speichert es in Fotos. Im Dezember und Januar erscheint ein Jahresrückblick mit Fotos aus dem jeweiligen Jahr.
+- Magischer Radierer: erkennt Gesichter, Porträt-Avatare, Telefonnummern, E-Mail-Adressen, Anschriften, ID- oder Kartennummern, QR-Codes und Text auf dem Gerät, entfernt die ausgewählten Bereiche und speichert das Ergebnis als neue Kopie. Das Original bleibt unverändert.
+
+## Kostenlos und PRO
+
+Die kostenlose Version durchsucht die neuesten 120 Fotos und 40 Videos und erlaubt eine tägliche Menge an Aufräumarbeit (derzeit 15 gelöschte Fotos und 2 Videokomprimierungen pro Tag). Kostenlose Erinnerungsvideos verwenden bis zu 20 Fotos und tragen ein kleines Wasserzeichen.
+
+LumaSnap PRO durchsucht die gesamte sichtbare Mediathek, hebt die Tageslimits auf und erstellt Erinnerungsvideos mit bis zu 150 Fotos ohne Wasserzeichen. PRO gibt es als automatisch verlängertes Abonnement oder als einmaligen Kauf auf Lebenszeit. Preise werden im App Store und in der App angezeigt.
+
+## Grenzen
+
+Ähnlichkeitserkennung und Fotovorschläge sind Heuristiken und können Fehler machen. Prüfen Sie Vorschläge vor dem Löschen. HEVC-Neucodierung ist verlustbehaftet; eine bestimmte Ersparnis oder Dateigröße wird nicht garantiert. Videoencoder und Erinnerungsvideos gibt es nur für iOS.
+
+## Datenschutz
+
+Fotoanalyse, Videokonvertierung und Erinnerungsvideos laufen auf dem Gerät. LumaSnap lädt keine Foto- oder Videodateien auf einen von LumaSnap betriebenen Server hoch und benötigt kein Konto. Nur in iCloud gespeicherte Originale lädt Apple bei Bedarf auf das Gerät. Käufe laufen über Apple und, falls konfiguriert, RevenueCat.
+
+## Weitere Informationen
+
+- [Häufige Fragen](https://jamiescou.github.io/app-legal/faq-de.md)
+- [Product facts (English)](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Privacy summary (English)](https://jamiescou.github.io/app-legal/privacy.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq-de.md
+
+# LumaSnap: Häufige Fragen
+
+## Was ist LumaSnap?
+
+Eine iPhone-App zum Aufräumen der Fotomediathek und zum Bewahren von Erinnerungen. Sie findet ähnliche und doppelte Fotos, alte Bildschirmfotos, große Fotos und Bildschirmaufnahmen, erstellt kleinere HEVC-Videokopien und macht aus Alben Erinnerungsvideos. Sie entscheiden, was gelöscht wird.
+
+## Lädt LumaSnap meine Fotos oder Videos hoch?
+
+Nein. Fotoanalyse, Videokonvertierung und Erinnerungsvideos laufen auf dem Gerät. LumaSnap lädt keine Foto- oder Videodateien auf einen von LumaSnap betriebenen Server hoch und benötigt kein Konto.
+
+## Durchsucht LumaSnap meine gesamte Mediathek?
+
+Die kostenlose Version durchsucht die neuesten 120 Fotos und 40 Videos. LumaSnap PRO durchsucht die gesamte sichtbare Mediathek; Ausgeblendet und Zuletzt gelöscht sind ausgenommen.
+
+## Was ist kostenlos und was braucht PRO?
+
+Kostenlos: Scan der neuesten Medien, Prüfung ähnlicher Fotos, etwa 15 gelöschte Fotos und 2 Videokomprimierungen pro Tag sowie Erinnerungsvideos mit bis zu 20 Fotos und Wasserzeichen. PRO: Scan der gesamten Mediathek, keine Tageslimits und Erinnerungsvideos mit bis zu 150 Fotos ohne Wasserzeichen.
+
+## Gibt es einen Einmalkauf statt eines Abonnements?
+
+Ja. PRO gibt es als automatisch verlängertes Abonnement oder als einmaligen Kauf auf Lebenszeit. Preise und Testzeiträume hängen von der Region ab und werden im Kaufbildschirm angezeigt.
+
+## Kann ich Telefonnummern oder QR-Codes aus einem Screenshot entfernen?
+
+Ja. Öffne in LumaSnap den Magischen Radierer, wähle das Bild und tippe auf „Privatsphäre“. Gesichter, Telefonnummern, E-Mail-Adressen, Anschriften, Ziffernfolgen ab 7 Stellen und QR-Codes werden auf dem iPhone markiert. Prüfe die Markierungen, tippe auf „Entfernen“ und dann auf „Sichern“, um eine neue Kopie zu speichern; das Original bleibt unverändert. Die Bereiche werden aus der Umgebung aufgefüllt statt verpixelt, und die Erkennung kann etwas übersehen.
+
+## Löscht LumaSnap meine Favoriten?
+
+In Fotos als Favoriten markierte Bilder werden nie vorausgewählt. Sie können sie manuell auswählen, aber jede Löschung erfordert eine Systembestätigung.
+
+## Ist die HEVC-Komprimierung verlustfrei?
+
+Nein. HEVC-Neucodierung ist verlustbehaftet. Bild, Ton, Farbe, HDR und Dateigröße können sich ändern. Prüfen Sie die gespeicherte Kopie, bevor Sie das Original löschen.
+
+## Kann ich gelöschte Fotos wiederherstellen?
+
+Gelöschte Objekte bleiben für einige Zeit im Album Zuletzt gelöscht der Fotos-App und lassen sich dort wiederherstellen. Bis dahin wird auch kein Speicher frei.
+
+## Wie erreiche ich den Support?
+
+Über Feedback senden in den Einstellungen der App. Geben Sie App-Version, iOS-Version und eine Beschreibung des Problems an.
+
+## Gibt es LumaSnap für Android?
+
+Nein. LumaSnap ist nur für das iPhone erhältlich.
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap-es.md
+
+# LumaSnap: información del producto
+
+LumaSnap es una app para iPhone que ayuda a limpiar la fototeca y conservar recuerdos. Encuentra fotos similares y duplicadas, capturas de pantalla antiguas, fotos grandes y grabaciones de pantalla, crea copias HEVC más pequeñas de los vídeos y convierte un álbum o una selección de fotos en un vídeo de recuerdos. El análisis y el renderizado se realizan en el dispositivo. Tú decides qué conservar y qué eliminar.
+
+## Funciones
+
+- Agrupa fotos similares y copias duplicadas, y sugiere la foto probablemente más nítida de cada grupo.
+- Muestra capturas de pantalla, Live Photos, fotos grandes de 6 MB o más y otras categorías para revisarlas rápido.
+- Nunca preselecciona las fotos marcadas como favoritas en Fotos.
+- Revisión deslizando y eliminación en bloque con una sola confirmación del sistema.
+- Encuentra vídeos grandes, grabaciones de pantalla y tomas de vídeo probablemente duplicadas.
+- Crea copias de vídeo comprimidas en HEVC en el dispositivo con AVFoundation de Apple.
+- Crea un vídeo de recuerdos vertical de 1080×1920 a partir de un álbum o de fotos seleccionadas y lo guarda en Fotos. En diciembre y enero aparece un resumen del año con las fotos de ese año.
+- Borrador mágico: detecta en el dispositivo caras, avatares, números de teléfono, correos, direcciones, números de identificación o tarjeta, códigos QR y texto, borra las zonas elegidas y guarda el resultado como una copia nueva. El original no se modifica.
+
+## Gratis y PRO
+
+La versión gratuita analiza las 120 fotos y los 40 vídeos más recientes y permite una cantidad diaria de limpieza (actualmente 15 fotos eliminadas y 2 compresiones de vídeo al día). Los vídeos de recuerdos gratuitos usan hasta 20 fotos y llevan una pequeña marca de agua.
+
+LumaSnap PRO analiza toda la fototeca visible, elimina los límites diarios y crea vídeos de recuerdos de hasta 150 fotos sin marca de agua. PRO está disponible como suscripción de renovación automática o como compra única de por vida. Los precios se muestran en el App Store y en la app.
+
+## Limitaciones
+
+La detección de similitud y las sugerencias de fotos son heurísticas y pueden equivocarse. Revisa las sugerencias antes de eliminar. La recodificación HEVC tiene pérdidas; no se garantiza un ahorro ni un tamaño de archivo concretos. El codificador de vídeo y los vídeos de recuerdos solo están disponibles en iOS.
+
+## Privacidad
+
+El análisis de fotos, la conversión de vídeo y los vídeos de recuerdos se realizan en el dispositivo. LumaSnap no sube archivos de fotos ni de vídeos a ningún servidor operado por LumaSnap y no requiere cuenta. Apple puede descargar al dispositivo los originales guardados solo en iCloud. Las compras usan Apple y, si está configurado, RevenueCat.
+
+## Más información
+
+- [Preguntas frecuentes](https://jamiescou.github.io/app-legal/faq-es.md)
+- [Product facts (English)](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Privacy summary (English)](https://jamiescou.github.io/app-legal/privacy.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq-es.md
+
+# LumaSnap: preguntas frecuentes
+
+## ¿Qué es LumaSnap?
+
+Una app para iPhone que ayuda a limpiar la fototeca y conservar recuerdos. Encuentra fotos similares y duplicadas, capturas antiguas, fotos grandes y grabaciones de pantalla, crea copias de vídeo HEVC más pequeñas y convierte álbumes en vídeos de recuerdos. Tú decides qué se elimina.
+
+## ¿LumaSnap sube mis fotos o vídeos?
+
+No. El análisis de fotos, la conversión de vídeo y los vídeos de recuerdos se realizan en el dispositivo. LumaSnap no sube archivos de fotos ni de vídeos a ningún servidor operado por LumaSnap y no requiere cuenta.
+
+## ¿LumaSnap analiza toda mi fototeca?
+
+La versión gratuita analiza las 120 fotos y los 40 vídeos más recientes. LumaSnap PRO analiza toda la fototeca visible; los álbumes Oculto y Eliminado no se incluyen.
+
+## ¿Qué es gratis y qué requiere PRO?
+
+Gratis: análisis de lo más reciente, revisión de fotos similares, unas 15 fotos eliminadas y 2 compresiones de vídeo al día, y vídeos de recuerdos de hasta 20 fotos con marca de agua. PRO: análisis de toda la fototeca, sin límites diarios y vídeos de recuerdos de hasta 150 fotos sin marca de agua.
+
+## ¿Hay una compra única en lugar de una suscripción?
+
+Sí. PRO está disponible como suscripción de renovación automática o como compra única de por vida. Los precios y las pruebas gratuitas dependen de la región y se muestran en la pantalla de compra.
+
+## ¿Puedo borrar un número de teléfono o un código QR de una captura?
+
+Sí. Abre el Borrador mágico en LumaSnap, elige la imagen y toca «Privacidad». Se marcan en el iPhone caras, teléfonos, correos, direcciones, números de 7 o más dígitos y códigos QR. Revisa las marcas, toca «Borrar» y luego «Guardar» para crear una copia nueva; el original no cambia. Las zonas se rellenan con la imagen de alrededor en lugar de pixelarse, y la detección puede pasar algo por alto.
+
+## ¿LumaSnap elimina mis favoritas?
+
+Las fotos marcadas como favoritas en Fotos nunca se preseleccionan. Puedes seleccionarlas manualmente, pero cada eliminación requiere una confirmación del sistema.
+
+## ¿La compresión HEVC es sin pérdidas?
+
+No. La recodificación HEVC tiene pérdidas. La imagen, el audio, el color, el HDR y el tamaño pueden cambiar. Revisa la copia guardada antes de eliminar el original.
+
+## ¿Puedo recuperar fotos eliminadas?
+
+Los elementos eliminados permanecen un tiempo en el álbum Eliminado de la app Fotos y se pueden recuperar desde ahí. Mientras tanto, el espacio no se libera.
+
+## ¿Cómo contacto con soporte?
+
+Desde Enviar comentarios en los ajustes de la app. Incluye la versión de la app, la versión de iOS y una descripción del problema.
+
+## ¿LumaSnap está disponible para Android?
+
+No. LumaSnap solo está disponible para iPhone.
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap-zh-TW.md
+
+# LumaSnap 產品資訊
+
+LumaSnap 是一款 iPhone App，用來整理照片圖庫並保留回憶。它能找出相似與重複的照片、舊的螢幕截圖、大尺寸照片和螢幕錄影，為影片建立較小的 HEVC 副本，並把相簿或選取的照片製作成回憶影片。分析與算繪都在裝置上進行，要保留或刪除什麼由你決定。
+
+## 主要功能
+
+- 將相似照片與重複副本分組，並在每組中建議可能最清晰的一張。
+- 依類別快速檢視螢幕截圖、原況照片、6 MB 以上的大尺寸照片等。
+- 在「照片」中標為「喜好項目」的照片永遠不會被預先勾選。
+- 以滑動方式檢視，刪除時只需一次系統確認。
+- 找出大型影片、螢幕錄影與可能重複的影片。
+- 使用 Apple 的 AVFoundation 在裝置上建立 HEVC 壓縮影片副本。
+- 從相簿或選取的照片製作直式 1080×1920 回憶影片並存入「照片」。每年 12 月與 1 月，總覽頁會出現使用當年照片製作的年度回顧卡片。
+- 魔法消除：辨識人臉、人像頭像、電話號碼、電子郵件、地址、證件號或卡號、QR 碼與文字，在裝置上一鍵抹除並另存為新照片。詳見[個人資訊抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md)。
+
+## 免費版與 PRO
+
+免費版掃描最近的 120 張照片與 40 部影片，每天有整理額度（目前為每天刪除 15 張照片、壓縮 2 部影片）。免費回憶影片最多使用 20 張照片，並帶有小型浮水印。魔法消除等創作工具每天共用 3 次免費次數。
+
+LumaSnap PRO 掃描整個可見的照片圖庫、取消每日限制，回憶影片最多可用 150 張照片且無浮水印。PRO 提供自動續訂訂閱與一次性終身買斷。價格顯示於 App Store 與 App 內購買頁面。
+
+## 限制
+
+相似判斷與照片建議屬於啟發式演算法，可能誤判或遺漏，刪除前請自行確認。HEVC 重新編碼為有損壓縮，不保證特定的節省比例或檔案大小。影片編碼器與回憶影片僅支援 iOS。
+
+## 隱私
+
+照片分析、影片轉換與回憶影片製作都在裝置上進行。LumaSnap 不會將照片或影片檔案上傳到 LumaSnap 營運的伺服器，也不需要帳號。僅存於 iCloud 的原始檔可能由 Apple 下載到裝置。購買會使用 Apple，以及在已設定時使用 RevenueCat。
+
+## 相關資訊
+
+- [常見問題](https://jamiescou.github.io/app-legal/faq-zh-TW.md)
+- [個人資訊抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md)
+- [Product facts (English)](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Privacy summary (English)](https://jamiescou.github.io/app-legal/privacy.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq-zh-TW.md
+
+# LumaSnap 常見問題
+
+## LumaSnap 是什麼？
+
+一款用來整理 iPhone 照片圖庫並保留回憶的 App。它能找出相似與重複的照片、舊螢幕截圖、大尺寸照片和螢幕錄影，建立較小的 HEVC 影片副本，並把相簿製作成回憶影片。要刪除什麼由你決定。
+
+## LumaSnap 會上傳我的照片或影片嗎？
+
+不會。照片分析、影片轉換與回憶影片製作都在裝置上進行。LumaSnap 不會將照片或影片檔案上傳到 LumaSnap 營運的伺服器，也不需要帳號。
+
+## LumaSnap 會掃描整個圖庫嗎？
+
+免費版掃描最近的 120 張照片與 40 部影片。LumaSnap PRO 掃描整個可見圖庫，「已隱藏」與「最近刪除」不包含在內。
+
+## 免費版與 PRO 有什麼不同？
+
+免費版：掃描最近的媒體、檢視相似照片、每天約刪除 15 張照片與壓縮 2 部影片，以及最多 20 張照片、帶浮水印的回憶影片。PRO：掃描整個圖庫、沒有每日限制，回憶影片最多 150 張照片且無浮水印。
+
+## 有一次性買斷嗎？
+
+有。PRO 提供自動續訂訂閱與一次性終身買斷。價格與免費試用資格依地區而定，並顯示於購買頁面。
+
+## 如何抹除截圖中的電話號碼、地址與 QR 碼？
+
+在 LumaSnap 中打開「魔法消除」，選擇截圖後點「一鍵隱私」。它會在 iPhone 上標出人臉、電話號碼、電子郵件、地址、7 位以上的證件號或卡號，以及 QR 碼。確認標記後點「消除」，再點「儲存」建立新的副本，原圖不會被修改。消除區域是用周圍畫面填補，不是馬賽克；辨識也可能遺漏。詳見[個人資訊抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md)。
+
+## LumaSnap 會刪除我的喜好項目嗎？
+
+在「照片」中標為喜好項目的照片永遠不會被預先勾選。你仍可手動勾選，但每次刪除都需要系統確認。
+
+## HEVC 壓縮是無損的嗎？
+
+不是。HEVC 重新編碼為有損壓縮，畫質、聲音、色彩、HDR 與檔案大小都可能改變。刪除原始影片前，請先檢查儲存的副本。
+
+## 刪除的照片可以復原嗎？
+
+刪除的項目會在「照片」App 的「最近刪除」中保留一段時間，可從那裡復原。在此期間儲存空間也不會釋放。
+
+## 如何聯絡客服？
+
+請使用 App 設定中的「意見回饋」。請附上 App 版本、iOS 版本與問題描述。
+
+## LumaSnap 有 Android 版嗎？
+
+沒有。LumaSnap 只提供 iPhone 版本。
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/hide-private-info-zh-TW.md
+
+# 如何在 iPhone 上抹除照片中的人臉、電話號碼與 QR 碼
+
+分享截圖或照片之前，可以用 LumaSnap 的「魔法消除」移除個人資訊。它會標出人臉、電話號碼、電子郵件、地址、較長的證件或卡號，以及 QR 碼，再用周圍的畫面填補標記的區域。辨識與消除都在 iPhone 上進行，照片不會被上傳。結果會另存為新的副本，原始照片不會被修改。
+
+## 適合誰使用
+
+- 要分享聊天、訂單或物流截圖，但畫面中有電話、地址或電子郵件的人。
+- 要發布含有路人或小孩臉孔照片的家長與旅行者。
+- 照片中有個人 QR 碼（例如付款碼、加好友條碼、票券）的人。
+
+它不是用於法律或合規文件的遮蔽工具。自動辨識可能遺漏，請逐一確認結果。
+
+## 操作步驟
+
+1. 在 LumaSnap 中打開「魔法消除」，選擇一張照片或截圖。
+2. 點「一鍵隱私」，一次標出人臉、號碼與地址、QR 碼與條碼。
+3. 也可以只選一種：人臉、人像頭像、號碼與地址、QR 碼/條碼或文字。「文字」會標出畫面中所有文字，因此不包含在「一鍵隱私」中。
+4. 點一下不想消除的標記即可取消。辨識遺漏的地方可以用畫筆塗抹。
+5. 點「消除」。按住對比按鈕可查看原圖，需要時可以復原。
+6. 點「儲存」，新的 JPEG 會加入「照片」。分享時請使用這份副本，而不是原圖。
+
+## 可以辨識哪些內容
+
+- 人臉，以及聊天截圖中的小型人像頭像。
+- 辨識出的文字中的電話號碼、網址、電子郵件與地址。只會標出敏感的那一段，不會整行標記。
+- 7 位以上的數字，例如身分證、卡號、訂單或帳號。
+- QR 碼與常見條碼。
+
+辨識使用 Apple 裝置上的 Vision 框架。過小、模糊、旋轉、手寫或特殊字體的文字、被遮住的臉，以及格式少見的地址都可能遺漏；一般文字偶爾也可能被誤標。
+
+## 限制
+
+- 消除的區域是用附近的畫面填補，不是馬賽克或模糊。背景單純時通常不易察覺；背景複雜、有人物或文字時，可能出現塗抹或重複的痕跡。
+- 長邊超過 4096 像素的照片會先縮小再處理。
+- 儲存的副本是新的 JPEG，日期為儲存當下。LumaSnap 不會把原圖的位置資訊複製到副本。
+- 原始照片仍保留在圖庫中，個人資訊也還在。如果不再需要，請自行刪除。
+- 免費版每天可使用 3 次，與 LumaSnap 其他創作工具共用。每張照片第一次成功消除時計算一次。LumaSnap PRO 沒有每日限制。
+
+## 隱私
+
+文字辨識、偵測與填補都在 iPhone 上進行。LumaSnap 不會把照片上傳到 LumaSnap 營運的伺服器，使用此功能不需要帳號，也不需要網路連線。
+
+## 相關資訊
+
+- [產品資訊](https://jamiescou.github.io/app-legal/lumasnap-zh-TW.md)
+- [常見問題](https://jamiescou.github.io/app-legal/faq-zh-TW.md)
+- [English version](https://jamiescou.github.io/app-legal/hide-private-info.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/lumasnap-zh-Hans.md
+
+# LumaSnap 产品信息
+
+LumaSnap 是一款 iPhone App，用来整理相册并保留回忆。它能找出相似和重复的照片、旧截图、大尺寸照片和录屏，为视频生成更小的 HEVC 副本，把相册或选中的照片做成回忆视频，还能在分享前抹掉照片里的人脸、手机号和二维码。分析和处理都在设备上完成，保留或删除什么由你决定。
+
+## 主要功能
+
+- 把相似照片和重复副本分组，并在每组中建议可能最清晰的一张。
+- 按类别快速查看截图、实况照片、6 MB 以上的大照片等。
+- 在「照片」中标为「个人收藏」的照片永远不会被预先勾选。
+- 滑动方式逐张查看，删除时只需一次系统确认。
+- 找出大视频、录屏和可能重复的视频。
+- 使用 Apple 的 AVFoundation 在设备上生成 HEVC 压缩视频副本。
+- 用相册或选中的照片制作竖版 1080×1920 回忆视频并存入「照片」。每年 12 月和 1 月，总览页会出现用当年照片制作的年度回顾卡片。
+- 魔法消除：识别人脸、人像头像、手机号、邮箱、地址、证件号或卡号、二维码和文字，一键抹掉后另存为新照片。详见[隐私信息抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md)。
+
+## 免费版与 PRO
+
+免费版扫描最近的 120 张照片和 40 个视频，每天有整理额度（目前为每天删除 15 张照片、压缩 2 个视频）。免费回忆视频最多使用 20 张照片，并带有小水印。魔法消除等创作工具每天共用 3 次免费次数。
+
+LumaSnap PRO 扫描整个可见相册、取消每日限制，回忆视频最多可用 150 张照片且没有水印。PRO 提供自动续订订阅和一次性终身买断。价格显示在 App Store 和 App 内购买页面。
+
+## 限制
+
+相似判断与照片建议属于启发式算法，可能误判或遗漏，删除前请自己确认。HEVC 重新编码是有损压缩，不保证特定的节省比例或文件大小。魔法消除的识别可能遗漏，填补效果取决于背景复杂程度。视频编码器、回忆视频和魔法消除只支持 iOS。
+
+## 隐私
+
+照片分析、视频转换、回忆视频制作和魔法消除都在设备上完成。LumaSnap 不会把照片或视频文件上传到 LumaSnap 运营的服务器，也不需要账号。只存在 iCloud 的原始文件可能由 Apple 下载到设备。购买会使用 Apple，以及在已配置时使用 RevenueCat。
+
+## 相关资料
+
+- [常见问题](https://jamiescou.github.io/app-legal/faq-zh-Hans.md)
+- [隐私信息抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md)
+- [Product facts (English)](https://jamiescou.github.io/app-legal/lumasnap.md)
+- [Privacy summary (English)](https://jamiescou.github.io/app-legal/privacy.md)
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/faq-zh-Hans.md
+
+# LumaSnap 常见问题
+
+## LumaSnap 是什么？
+
+一款用来整理 iPhone 相册并保留回忆的 App。它能找出相似和重复的照片、旧截图、大尺寸照片和录屏，生成更小的 HEVC 视频副本，把相册做成回忆视频，还能抹掉照片里的个人信息。删除什么由你决定。
+
+## LumaSnap 会上传我的照片或视频吗？
+
+不会。照片分析、视频转换、回忆视频制作和魔法消除都在设备上完成。LumaSnap 不会把照片或视频文件上传到 LumaSnap 运营的服务器，也不需要账号。
+
+## LumaSnap 会扫描整个相册吗？
+
+免费版扫描最近的 120 张照片和 40 个视频。LumaSnap PRO 扫描整个可见相册，「已隐藏」和「最近删除」不包含在内。
+
+## 免费版和 PRO 有什么区别？
+
+免费版：扫描最近的媒体、查看相似照片、每天约删除 15 张照片和压缩 2 个视频、最多 20 张照片且带水印的回忆视频，以及魔法消除等创作工具每天共 3 次。PRO：扫描整个相册、没有每日限制，回忆视频最多 150 张照片且没有水印。
+
+## 有一次性买断吗？
+
+有。PRO 提供自动续订订阅和一次性终身买断。价格和免费试用资格因地区而异，显示在购买页面。
+
+## 怎么抹掉截图里的手机号、地址和二维码？
+
+在 LumaSnap 中打开「魔法消除」，选择截图，点「一键隐私」。它会在设备上标出人脸、手机号、邮箱、地址、7 位以上的证件号或卡号，以及二维码。检查标记后点「消除」，再点「保存」生成新的副本，原图不会被修改。详见[隐私信息抹除指南](https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md)。
+
+## 魔法消除是打马赛克吗？
+
+不是。它用标记区域周围的画面填补，看起来像原本就没有那部分内容。背景简单时效果最好；背景复杂时可能有涂抹痕迹。识别也可能遗漏，保存前请逐一检查。
+
+## LumaSnap 会删除我的个人收藏吗？
+
+在「照片」中标为个人收藏的照片永远不会被预先勾选。你仍然可以手动勾选，但每次删除都需要系统确认。
+
+## HEVC 压缩是无损的吗？
+
+不是。HEVC 重新编码是有损压缩，画质、声音、色彩、HDR 和文件大小都可能变化。删除原视频前，请先检查保存的副本。
+
+## 删除的照片能恢复吗？
+
+删除的项目会在「照片」App 的「最近删除」中保留一段时间，可以从那里恢复。在此期间存储空间也不会释放。
+
+## 怎么联系客服？
+
+请使用 App 设置中的「意见反馈」，并附上 App 版本、iOS 版本和问题描述。
+
+## LumaSnap 有安卓版吗？
+
+没有。LumaSnap 只提供 iPhone 版本。
+
+
+---
+
+Source: https://jamiescou.github.io/app-legal/hide-private-info-zh-Hans.md
+
+# 如何在 iPhone 上抹掉照片里的人脸、手机号和二维码
+
+分享截图或照片之前，可以用 LumaSnap 的「魔法消除」去掉个人信息。它会标出人脸、手机号、邮箱、地址、较长的证件号或卡号，以及二维码，再用周围的画面填补标记的区域。识别和消除都在 iPhone 上完成，照片不会被上传。结果会另存为新的副本，原图不会被修改。
+
+## 适合谁用
+
+- 要分享聊天、订单或快递截图，但画面里有手机号、地址或邮箱的人。
+- 要发布带有路人或孩子面孔照片的家长和旅行者。
+- 照片里有个人二维码（例如付款码、加好友二维码、门票）的人。
+
+它不是用于法律或合规文件的涂黑工具。自动识别可能遗漏，请逐一检查结果。
+
+## 操作步骤
+
+1. 在 LumaSnap 里打开「魔法消除」，选择一张照片或截图。
+2. 点「一键隐私」，一次标出人脸、号码与地址、二维码和条码。
+3. 也可以只选一种：人脸、人像头像、号码与地址、二维码/条码或文字。「文字」会标出画面里所有文字，所以不包含在「一键隐私」里。
+4. 点一下不想消除的标记就能取消。识别漏掉的地方可以用画笔涂抹。
+5. 点「消除」。按住对比按钮可以查看原图，需要时可以撤销。
+6. 点「保存」，新的 JPEG 会加入「照片」。分享时请用这份副本，不要用原图。
+
+## 能识别哪些内容
+
+- 人脸，以及聊天截图里的小人像头像。
+- 识别出的文字中的手机号、网址、邮箱和地址。只标出敏感的那一段，不会整行标记。
+- 7 位以上的数字，例如身份证号、卡号、订单号或账号。
+- 二维码和常见条码。
+
+识别使用 Apple 设备上的 Vision 框架。太小、模糊、旋转、手写或特殊字体的文字、被挡住的脸，以及格式少见的地址都可能漏掉；普通文字偶尔也可能被误标。
+
+## 限制
+
+- 消除的区域是用附近的画面填补的，不是马赛克或模糊。背景简单时通常看不出来；背景复杂、有人物或文字时，可能出现涂抹或重复的痕迹。
+- 长边超过 4096 像素的照片会先缩小再处理。
+- 保存的副本是新的 JPEG，日期为保存时间。LumaSnap 不会把原图的位置信息复制到副本。
+- 原图仍在相册里，个人信息也还在。如果不再需要，请自己删除。
+- 免费版每天可用 3 次，与 LumaSnap 其他创作工具共用。每张照片第一次成功消除时计一次。LumaSnap PRO 没有每日限制。
+
+## 隐私
+
+文字识别、检测和填补都在 iPhone 上完成。LumaSnap 不会把照片上传到 LumaSnap 运营的服务器，使用这个功能不需要账号，也不需要联网。
+
+## 相关资料
+
+- [产品信息](https://jamiescou.github.io/app-legal/lumasnap-zh-Hans.md)
+- [常见问题](https://jamiescou.github.io/app-legal/faq-zh-Hans.md)
+- [English version](https://jamiescou.github.io/app-legal/hide-private-info.md)
